@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10172a">
+    <title>InternHub | Find your next opportunity</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #172033;
+            --muted: #657187;
+            --line: #e5e9f1;
+            --paper: #ffffff;
+            --canvas: #f5f7fb;
+            --brand: #5146e5;
+            --brand-dark: #4035c7;
+            --mint: #e7f8f2;
+            --shadow: 0 16px 44px rgba(27, 38, 64, .08);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--canvas);
+            color: var(--ink);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        button, input, select { font: inherit; }
+        button { cursor: pointer; }
+
+        .topbar {
+            align-items: center;
+            background: #10172a;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            padding: 18px max(5vw, calc((100vw - 1180px) / 2));
+        }
+
+        .brand {
+            color: white;
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -.04em;
+            text-decoration: none;
+        }
+
+        .brand span { color: #a7f3d0; }
+
+        .button {
+            align-items: center;
+            border: 0;
+            border-radius: 10px;
+            display: inline-flex;
+            font-weight: 700;
+            justify-content: center;
+            min-height: 42px;
+            padding: 10px 16px;
+            transition: background .15s, transform .15s;
+        }
+
+        .button:hover { transform: translateY(-1px); }
+        .button-primary { background: var(--brand); color: white; }
+        .button-primary:hover { background: var(--brand-dark); }
+        .button-light { background: white; color: var(--ink); }
+        .button-light:hover { background: #f0f2f7; }
+        .button-danger { background: #fff0ef; color: #bb3c34; }
+        .button-danger:hover { background: #ffe2df; }
+
+        .hero {
+            background:
+                radial-gradient(ellipse at 82% 12%, rgba(167, 243, 208, .22), transparent 34%),
+                linear-gradient(120deg, #121a31, #222b4a);
+            color: white;
+            padding: 74px 24px 96px;
+        }
+
+        .hero-inner, main {
+            margin: 0 auto;
+            max-width: 1180px;
+        }
+
+        .eyebrow {
+            color: #a7f3d0;
+            font-size: .78rem;
+            font-weight: 800;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: clamp(2.4rem, 6vw, 4.5rem);
+            letter-spacing: -.055em;
+            line-height: 1.03;
+            margin: 15px 0;
+            max-width: 720px;
+        }
+
+        .hero p {
+            color: #c7d0e2;
+            font-size: 1.08rem;
+            line-height: 1.7;
+            margin: 0;
+            max-width: 610px;
+        }
+
+        main { padding: 0 24px 64px; }
+
+        .toolbar {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            display: grid;
+            gap: 14px;
+            grid-template-columns: minmax(220px, 2fr) 1fr 1fr;
+            margin-top: -40px;
+            padding: 18px;
+            position: relative;
+        }
+
+        .field { display: grid; gap: 7px; }
+        .field label { color: #445067; font-size: .84rem; font-weight: 700; }
+
+        .field input, .field select {
+            background: #fff;
+            border: 1px solid #dce2ec;
+            border-radius: 9px;
+            color: var(--ink);
+            min-height: 44px;
+            outline: none;
+            padding: 10px 12px;
+            width: 100%;
+        }
+
+        .field input:focus, .field select:focus {
+            border-color: var(--brand);
+            box-shadow: 0 0 0 3px rgba(81, 70, 229, .14);
+        }
+
+        .listing-heading {
+            align-items: end;
+            display: flex;
+            justify-content: space-between;
+            margin: 36px 0 18px;
+        }
+
+        .listing-heading h2 {
+            font-size: 1.45rem;
+            letter-spacing: -.03em;
+            margin: 0 0 5px;
+        }
+
+        .listing-heading p, #result-count { color: var(--muted); margin: 0; }
+
+        .notice {
+            background: #fff0ef;
+            border: 1px solid #ffd4d0;
+            border-radius: 10px;
+            color: #9c2f29;
+            margin: 0 0 18px;
+            padding: 12px 14px;
+        }
+
+        .notice[hidden] { display: none; }
+
+        .grid {
+            display: grid;
+            gap: 18px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .card {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            min-height: 290px;
+            padding: 21px;
+            transition: box-shadow .18s, transform .18s;
+        }
+
+        .card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+
+        .card-top {
+            align-items: flex-start;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .domain {
+            background: #eeedff;
+            border-radius: 999px;
+            color: #5146c9;
+            font-size: .74rem;
+            font-weight: 750;
+            padding: 6px 10px;
+        }
+
+        .mode {
+            color: #317b60;
+            font-size: .76rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .card h3 {
+            font-size: 1.16rem;
+            letter-spacing: -.025em;
+            line-height: 1.35;
+            margin: 18px 0 4px;
+        }
+
+        .company { color: var(--muted); margin: 0; }
+
+        .location {
+            color: #47536a;
+            font-size: .9rem;
+            margin: 18px 0 12px;
+        }
+
+        .skills { display: flex; flex-wrap: wrap; gap: 7px; }
+
+        .skill {
+            background: #f2f4f8;
+            border-radius: 6px;
+            color: #526078;
+            font-size: .75rem;
+            padding: 5px 8px;
+        }
+
+        .card-bottom {
+            align-items: center;
+            border-top: 1px solid #edf0f5;
+            display: flex;
+            justify-content: space-between;
+            margin-top: auto;
+            padding-top: 16px;
+        }
+
+        .openings { color: #47536a; font-size: .84rem; }
+        .card-actions { display: flex; gap: 7px; }
+        .small-button { border: 0; border-radius: 7px; font-size: .8rem; font-weight: 700; padding: 7px 10px; }
+        .edit-button { background: #eef0ff; color: #493fc6; }
+        .delete-button { background: #fff0ef; color: #ad3b34; }
+
+        .empty {
+            background: white;
+            border: 1px dashed #cbd3e1;
+            border-radius: 15px;
+            color: var(--muted);
+            grid-column: 1 / -1;
+            padding: 48px 20px;
+            text-align: center;
+        }
+
+        .empty h3 { color: var(--ink); margin: 0 0 8px; }
+        .empty p { margin: 0; }
+        .loading { color: var(--muted); grid-column: 1 / -1; padding: 40px; text-align: center; }
+
+        .pagination {
+            align-items: center;
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .pagination[hidden] { display: none; }
+        .pagination span { color: var(--muted); font-size: .9rem; }
+        .pagination .button { border: 1px solid var(--line); }
+
+        dialog {
+            border: 0;
+            border-radius: 16px;
+            box-shadow: 0 24px 70px rgba(16, 23, 42, .25);
+            color: var(--ink);
+            max-height: min(90vh, 760px);
+            max-width: 540px;
+            padding: 0;
+            width: calc(100% - 32px);
+        }
+
+        dialog::backdrop { background: rgba(15, 23, 42, .58); }
+
+        .dialog-content { padding: 25px; }
+        .dialog-heading { align-items: start; display: flex; justify-content: space-between; margin-bottom: 20px; }
+        .dialog-heading h2 { font-size: 1.4rem; letter-spacing: -.03em; margin: 0 0 5px; }
+        .dialog-heading p { color: var(--muted); font-size: .9rem; margin: 0; }
+        .close-button { background: #f2f4f8; border: 0; border-radius: 8px; color: var(--muted); font-size: 1.2rem; height: 34px; width: 34px; }
+        .form-grid { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+        .form-grid .wide { grid-column: 1 / -1; }
+        .dialog-actions { display: flex; gap: 9px; justify-content: flex-end; margin-top: 22px; }
+        .form-error { color: #ad3b34; font-size: .88rem; margin: 14px 0 0; }
+        .form-error[hidden] { display: none; }
+        .sr-only { clip: rect(0, 0, 0, 0); clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
+
+        @media (max-width: 900px) {
+            .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 640px) {
+            .topbar { padding: 15px 18px; }
+            .topbar .button { font-size: .84rem; padding: 8px 11px; }
+            .hero { padding: 58px 20px 82px; }
+            main { padding: 0 16px 42px; }
+            .toolbar { grid-template-columns: 1fr; }
+            .grid { grid-template-columns: 1fr; }
+            .listing-heading { align-items: start; flex-direction: column; gap: 8px; }
+        }
+
+        @media (max-width: 430px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .form-grid .wide { grid-column: auto; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="InternHub home">Intern<span>Hub</span></a>
+        <button class="button button-light" id="add-button" type="button">+ Post an internship</button>
+    </header>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <span class="eyebrow">Your career starts here</span>
+            <h1>Find an internship that moves you forward.</h1>
+            <p>Explore real opportunities, discover teams, and take the next step in your career.</p>
+        </div>
+    </section>
+
+    <main>
+        <section class="toolbar" aria-label="Search and filter internships">
+            <div class="field">
+                <label for="search">Search opportunities</label>
+                <input id="search" type="search" placeholder="Role, company, or skill..." autocomplete="off">
+            </div>
+            <div class="field">
+                <label for="domain">Domain</label>
+                <select id="domain">
+                    <option value="">All domains</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="mode">Work style</label>
+                <select id="mode">
+                    <option value="">Any work style</option>
+                    <option>Remote</option>
+                    <option>Hybrid</option>
+                    <option>On-site</option>
+                </select>
+            </div>
+        </section>
+
+        <section aria-labelledby="listing-title">
+            <div class="listing-heading">
+                <div>
+                    <h2 id="listing-title">Explore internships</h2>
+                    <p>Find a role that fits your skills and ambitions.</p>
+                </div>
+                <p id="result-count" aria-live="polite">Loading internships...</p>
+            </div>
+            <p class="notice" id="page-error" role="alert" hidden></p>
+            <div class="grid" id="internship-list" aria-live="polite">
+                <p class="loading">Loading opportunities...</p>
+            </div>
+            <nav class="pagination" id="pagination" aria-label="Internship pages" hidden>
+                <button class="button button-light" id="previous-page" type="button">Previous</button>
+                <span id="page-label"></span>
+                <button class="button button-light" id="next-page" type="button">Next</button>
+            </nav>
+        </section>
+    </main>
+
+    <dialog id="internship-dialog" aria-labelledby="dialog-title">
+        <div class="dialog-content">
+            <div class="dialog-heading">
+                <div>
+                    <h2 id="dialog-title">Post an internship</h2>
+                    <p>Share an opportunity with emerging talent.</p>
+                </div>
+                <button class="close-button" id="close-dialog" type="button" aria-label="Close dialog">×</button>
+            </div>
+            <form id="internship-form">
+                <div class="form-grid">
+                    <div class="field wide">
+                        <label for="title">Internship title</label>
+                        <input id="title" name="title" required maxlength="120" placeholder="e.g. Frontend Developer Intern">
+                    </div>
+                    <div class="field">
+                        <label for="company">Company</label>
+                        <input id="company" name="company" required maxlength="100" placeholder="Company name">
+                    </div>
+                    <div class="field">
+                        <label for="form-domain">Domain</label>
+                        <input id="form-domain" name="domain" required maxlength="80" placeholder="e.g. Web Development">
+                    </div>
+                    <div class="field">
+                        <label for="form-mode">Work style</label>
+                        <select id="form-mode" name="mode" required>
+                            <option value="Remote">Remote</option>
+                            <option value="Hybrid">Hybrid</option>
+                            <option value="On-site">On-site</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="location">Location</label>
+                        <input id="location" name="location" required maxlength="100" placeholder="e.g. India">
+                    </div>
+                    <div class="field wide">
+                        <label for="skills">Skills <span style="font-weight:400">(separate with commas)</span></label>
+                        <input id="skills" name="skills" required maxlength="250" placeholder="HTML, CSS, JavaScript">
+                    </div>
+                    <div class="field">
+                        <label for="openings">Openings</label>
+                        <input id="openings" name="openings" type="number" min="1" max="9999" step="1" required value="1">
+                    </div>
+                </div>
+                <p class="form-error" id="form-error" role="alert" hidden></p>
+                <div class="dialog-actions">
+                    <button class="button button-light" id="cancel-dialog" type="button">Cancel</button>
+                    <button class="button button-primary" id="save-button" type="submit">Publish internship</button>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <script>
+        const PAGE_SIZE = 6;
+        const searchInput = document.getElementById("search");
+        const domainSelect = document.getElementById("domain");
+        const modeSelect = document.getElementById("mode");
+        const list = document.getElementById("internship-list");
+        const countLabel = document.getElementById("result-count");
+        const pageError = document.getElementById("page-error");
+        const pagination = document.getElementById("pagination");
+        const dialog = document.getElementById("internship-dialog");
+        const form = document.getElementById("internship-form");
+        const formError = document.getElementById("form-error");
+        const saveButton = document.getElementById("save-button");
+        let currentPage = 1;
+        let totalPages = 1;
+        let editingId = null;
+        let searchTimer;
+
+        async function apiRequest(url, options) {
+            const response = await fetch(url, options);
+            let payload;
+            try {
+                payload = await response.json();
+            } catch {
+                throw new Error("The server returned an invalid response.");
+            }
+            if (!response.ok || payload.status !== "success") {
+                throw new Error(payload.message || "The request could not be completed.");
+            }
+            return payload;
+        }
+
+        function showPageError(message) {
+            pageError.textContent = message;
+            pageError.hidden = !message;
+        }
+
+        function makeElement(tag, className, text) {
+            const element = document.createElement(tag);
+            if (className) element.className = className;
+            if (text !== undefined) element.textContent = text;
+            return element;
+        }
+
+        function updateDomainOptions(domains) {
+            const selectedDomain = domainSelect.value;
+            domainSelect.replaceChildren(makeElement("option", "", "All domains"));
+            domainSelect.options[0].value = "";
+            domains.forEach(domain => {
+                const option = makeElement("option", "", domain);
+                option.value = domain;
+                domainSelect.appendChild(option);
+            });
+            domainSelect.value = selectedDomain;
+        }
+
+        function renderInternship(item) {
+            const card = makeElement("article", "card");
+            const top = makeElement("div", "card-top");
+            top.append(
+                makeElement("span", "domain", item.domain),
+                makeElement("span", "mode", item.mode)
+            );
+
+            const title = makeElement("h3", "", item.title);
+            const company = makeElement("p", "company", item.company);
+            const location = makeElement("p", "location", "⌖  " + item.location);
+            const skills = makeElement("div", "skills");
+            item.skills.forEach(skill => skills.appendChild(makeElement("span", "skill", skill)));
+
+            const bottom = makeElement("div", "card-bottom");
+            bottom.appendChild(makeElement("span", "openings",
+                item.openings + (item.openings === 1 ? " opening" : " openings")));
+
+            const actions = makeElement("div", "card-actions");
+            const editButton = makeElement("button", "small-button edit-button", "Edit");
+            editButton.type = "button";
+            editButton.setAttribute("aria-label", "Edit " + item.title);
+            editButton.addEventListener("click", () => openEditDialog(item));
+
+            const deleteButton = makeElement("button", "small-button delete-button", "Delete");
+            deleteButton.type = "button";
+            deleteButton.setAttribute("aria-label", "Delete " + item.title);
+            deleteButton.addEventListener("click", () => deleteInternship(item));
+            actions.append(editButton, deleteButton);
+            bottom.appendChild(actions);
+
+            card.append(top, title, company, location, skills, bottom);
+            return card;
+        }
+
+        async function loadInternships() {
+            showPageError("");
+            countLabel.textContent = "Loading internships...";
+            list.replaceChildren(makeElement("p", "loading", "Loading opportunities..."));
+
+            const params = new URLSearchParams({
+                page: String(currentPage),
+                limit: String(PAGE_SIZE)
+            });
+            if (searchInput.value.trim()) params.set("search", searchInput.value.trim());
+            if (domainSelect.value) params.set("domain", domainSelect.value);
+            if (modeSelect.value) params.set("mode", modeSelect.value);
+
+            try {
+                const result = await apiRequest("/api/internships?" + params.toString());
+                totalPages = Math.max(1, result.meta.totalPages);
+                updateDomainOptions(result.meta.domains);
+                countLabel.textContent = result.meta.total + (result.meta.total === 1
+                    ? " opportunity found"
+                    : " opportunities found");
+                list.replaceChildren();
+
+                if (result.data.length === 0) {
+                    const empty = makeElement("div", "empty");
+                    empty.append(
+                        makeElement("h3", "", "No internships found"),
+                        makeElement("p", "", "Try changing your search or filters.")
+                    );
+                    list.appendChild(empty);
+                } else {
+                    result.data.forEach(item => list.appendChild(renderInternship(item)));
+                }
+
+                pagination.hidden = totalPages <= 1;
+                document.getElementById("page-label").textContent =
+                    "Page " + currentPage + " of " + totalPages;
+                document.getElementById("previous-page").disabled = currentPage <= 1;
+                document.getElementById("next-page").disabled = currentPage >= totalPages;
+            } catch (error) {
+                countLabel.textContent = "Unable to load internships";
+                list.replaceChildren();
+                showPageError(error.message);
+                pagination.hidden = true;
+            }
+        }
+
+        function openCreateDialog() {
+            editingId = null;
+            form.reset();
+            document.getElementById("dialog-title").textContent = "Post an internship";
+            saveButton.textContent = "Publish internship";
+            formError.hidden = true;
+            dialog.showModal();
+            document.getElementById("title").focus();
+        }
+
+        function openEditDialog(item) {
+            editingId = item.id;
+            form.elements.title.value = item.title;
+            form.elements.company.value = item.company;
+            form.elements.domain.value = item.domain;
+            form.elements.mode.value = item.mode;
+            form.elements.location.value = item.location;
+            form.elements.skills.value = item.skills.join(", ");
+            form.elements.openings.value = item.openings;
+            document.getElementById("dialog-title").textContent = "Edit internship";
+            saveButton.textContent = "Save changes";
+            formError.hidden = true;
+            dialog.showModal();
+            document.getElementById("title").focus();
+        }
+
+        async function deleteInternship(item) {
+            if (!window.confirm("Delete \"" + item.title + "\"? This cannot be undone.")) return;
+            try {
+                await apiRequest("/api/internships/" + item.id, { method: "DELETE" });
+                currentPage = 1;
+                await loadInternships();
+            } catch (error) {
+                showPageError(error.message);
+            }
+        }
+
+        document.getElementById("add-button").addEventListener("click", openCreateDialog);
+        document.getElementById("close-dialog").addEventListener("click", () => dialog.close());
+        document.getElementById("cancel-dialog").addEventListener("click", () => dialog.close());
+
+        form.addEventListener("submit", async event => {
+            event.preventDefault();
+            formError.hidden = true;
+            saveButton.disabled = true;
+
+            const data = Object.fromEntries(new FormData(form));
+            data.openings = Number(data.openings);
+            const isEditing = editingId !== null;
+
+            try {
+                await apiRequest(
+                    isEditing ? "/api/internships/" + editingId : "/api/internships",
+                    {
+                        method: isEditing ? "PUT" : "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(data)
+                    }
+                );
+                dialog.close();
+                currentPage = 1;
+                await loadInternships();
+            } catch (error) {
+                formError.textContent = error.message;
+                formError.hidden = false;
+            } finally {
+                saveButton.disabled = false;
+            }
+        });
+
+        searchInput.addEventListener("input", () => {
+            window.clearTimeout(searchTimer);
+            searchTimer = window.setTimeout(() => {
+                currentPage = 1;
+                loadInternships();
+            }, 250);
+        });
+
+        domainSelect.addEventListener("change", () => {
+            currentPage = 1;
+            loadInternships();
+        });
+
+        modeSelect.addEventListener("change", () => {
+            currentPage = 1;
+            loadInternships();
+        });
+
+        document.getElementById("previous-page").addEventListener("click", () => {
+            if (currentPage > 1) {
+                currentPage--;
+                loadInternships();
+            }
+        });
+
+        document.getElementById("next-page").addEventListener("click", () => {
+            if (currentPage < totalPages) {
+                currentPage++;
+                loadInternships();
+            }
+        });
+
+        loadInternships();
+    </script>
+</body>
+</html>
