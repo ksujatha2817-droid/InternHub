@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover internships and apply to opportunities with InternHub.">
+  <title>InternHub | Find your next opportunity</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="InternHub home">Intern<span>Hub</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#opportunities">Opportunities</a>
+      <a href="#how-it-works">How it works</a>
+    </nav>
+    <a class="header-cta" href="#opportunities">Explore roles <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR CAREER STARTS HERE</p>
+        <h1>Find work that<br><span>moves you forward.</span></h1>
+        <p class="hero-text">Explore internships, build real-world skills and take the next step in your career.</p>
+        <a class="primary-button" href="#opportunities">Explore internships <span aria-hidden="true">→</span></a>
+        <div class="hero-proof"><span aria-hidden="true">✦</span> Curated opportunities for curious learners</div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="art-card">
+          <div class="art-card-top"><span class="art-icon">✳</span><span class="art-status">OPEN ROLE</span></div>
+          <div class="art-lines"><i></i><i></i><i></i></div>
+          <div class="art-card-bottom"><span>Build something meaningful</span><b>↗</b></div>
+        </div>
+        <div class="floating-note note-top">✦ Learn by doing</div>
+        <div class="floating-note note-bottom">⌁ Your next chapter</div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Portal highlights">
+      <div><strong>Real-world</strong><span>learning opportunities</span></div>
+      <div><strong>Multiple domains</strong><span>to explore your interests</span></div>
+      <div><strong>One next step</strong><span>towards your career</span></div>
+    </section>
+
+    <section class="opportunities section-wrap" id="opportunities">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE OPPORTUNITY BOARD</p><h2>Find your fit.</h2></div>
+        <p class="section-intro">Search the board and filter by the area you want to grow in.</p>
+      </div>
+
+      <div class="filter-panel">
+        <div class="field search-field">
+          <label for="searchInput">Search opportunities</label>
+          <div class="input-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Role, company or skill..." autocomplete="off"></div>
+        </div>
+        <div class="field">
+          <label for="domainFilter">Choose a domain</label>
+          <select id="domainFilter">
+            <option value="all">All domains</option>
+            <option>Web Development</option>
+            <option>Python</option>
+            <option>AI &amp; Data Science</option>
+            <option>UI/UX Design</option>
+            <option>Cybersecurity</option>
+          </select>
+        </div>
+        <button class="reset-button" id="resetButton" type="button">Reset filters</button>
+      </div>
+
+      <div class="results-row">
+        <p id="resultCount" aria-live="polite">Loading opportunities…</p>
+        <p class="results-hint">Select a role to start your application</p>
+      </div>
+      <div id="errorMessage" class="notice error-notice" role="alert" hidden></div>
+      <div id="internshipGrid" class="internship-grid" aria-busy="true"></div>
+    </section>
+
+    <section class="how section-wrap" id="how-it-works">
+      <p class="eyebrow">SIMPLE BY DESIGN</p>
+      <h2>Three steps to get moving.</h2>
+      <div class="steps">
+        <article><span>01</span><h3>Explore</h3><p>Browse roles across technology and creative domains.</p></article>
+        <article><span>02</span><h3>Find your fit</h3><p>Use search and filters to discover relevant opportunities.</p></article>
+        <article><span>03</span><h3>Apply</h3><p>Send your details through the application form.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand footer-brand" href="./">Intern<span>Hub</span></a>
+    <p>Built to help learners take their next step.</p>
+    <span id="apiStatus" class="api-status"><i></i> Checking service</span>
+  </footer>
+
+  <dialog id="applicationDialog" class="application-dialog" aria-labelledby="dialogTitle">
+    <form id="applicationForm" method="dialog">
+      <button class="dialog-close" type="button" id="closeDialog" aria-label="Close application form">×</button>
+      <p class="eyebrow">TAKE THE NEXT STEP</p>
+      <h2 id="dialogTitle">Apply for this role</h2>
+      <p id="selectedRole" class="selected-role"></p>
+      <input type="hidden" id="internshipId" name="internshipId">
+      <div class="field"><label for="fullName">Full name</label><input id="fullName" name="fullName" required minlength="2" maxlength="80" autocomplete="name" placeholder="Your name"></div>
+      <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" required maxlength="120" autocomplete="email" placeholder="you@example.com"></div>
+      <div class="field"><label for="message">Why are you interested? <span>(optional)</span></label><textarea id="message" name="message" rows="3" maxlength="1000" placeholder="Tell us a little about yourself"></textarea></div>
+      <p id="formMessage" class="form-message" role="status"></p>
+      <button class="primary-button submit-button" id="submitApplication" type="submit">Submit application <span aria-hidden="true">→</span></button>
+    </form>
+  </dialog>
+</body>
+</html>
