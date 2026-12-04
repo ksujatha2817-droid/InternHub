@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internship Board — CSS Preview</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Internship Opportunities</h1>
+        <p>Discover a role where you can learn, contribute, and grow.</p>
+    </header>
+
+    <main>
+        <section class="intro">
+            <h2>Find your next opportunity</h2>
+            <p>This page previews the styles from the attached CSS.</p>
+            <label class="sr-only" for="search">Search internships</label>
+            <input id="search" type="search" placeholder="Search internships...">
+        </section>
+
+        <section class="internship-list" aria-label="Example internships">
+            <article class="card">
+                <h3>Frontend Developer Intern</h3>
+                <p><strong>Company:</strong> Codomax</p>
+                <p><strong>Mode:</strong> Remote</p>
+                <p><strong>Skills:</strong> HTML, CSS, JavaScript</p>
+                <button type="button" disabled>Preview only</button>
+            </article>
+            <article class="card">
+                <h3>Python Developer Intern</h3>
+                <p><strong>Company:</strong> Tech Solutions</p>
+                <p><strong>Mode:</strong> Hybrid</p>
+                <p><strong>Skills:</strong> Python, SQL, Machine Learning</p>
+                <button type="button" disabled>Preview only</button>
+            </article>
+            <article class="card">
+                <h3>UI/UX Design Intern</h3>
+                <p><strong>Company:</strong> Creative Studio</p>
+                <p><strong>Mode:</strong> Remote</p>
+                <p><strong>Skills:</strong> Figma, UI Design</p>
+                <button type="button" disabled>Preview only</button>
+            </article>
+        </section>
+
+        <section class="application-section">
+            <h2>Apply for an internship</h2>
+            <p>Example application form layout (preview only).</p>
+            <form>
+                <label for="applicant-name">Your name</label>
+                <input id="applicant-name" name="name" autocomplete="name" placeholder="Enter your name">
+
+                <label for="applicant-email">Email address</label>
+                <input id="applicant-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+
+                <label for="cover-letter">Why are you a good fit?</label>
+                <textarea id="cover-letter" name="cover-letter" placeholder="Tell us about your skills and interests..."></textarea>
+
+                <button type="button" disabled>Preview only</button>
+                <p id="formMessage">The attached file contains styling only; form submission is not implemented.</p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>Internship Board · CSS style preview</p>
+    </footer>
+</body>
+</html>
