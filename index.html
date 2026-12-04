@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternHub - Internship Board</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #222;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            font-size: 25px;
+        }
+
+        header span {
+            color: #60a5fa;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 55px 15px;
+            background: #dbeafe;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+            color: #172554;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: #475569;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 35px auto;
+        }
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+            background: white;
+        }
+
+        input:focus, select:focus, a:focus {
+            outline: 3px solid #93c5fd;
+            outline-offset: 2px;
+        }
+
+        .result-info {
+            margin-bottom: 20px;
+            color: #475569;
+        }
+
+        .internship-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 23px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #172554;
+            margin-bottom: 10px;
+        }
+
+        .company {
+            color: #64748b;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .details {
+            line-height: 1.9;
+            color: #475569;
+            font-size: 14px;
+        }
+
+        .apply {
+            display: inline-block;
+            margin-top: 18px;
+            background: #2563eb;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .apply:hover {
+            background: #1d4ed8;
+        }
+
+        .empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            color: #64748b;
+        }
+
+        .error {
+            color: #b91c1c;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            background: #172554;
+            color: white;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 900px) {
+            .internship-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            .hero h1 {
+                font-size: 27px;
+            }
+
+            .container {
+                width: 90%;
+            }
+
+            .filters {
+                flex-direction: column;
+            }
+
+            .internship-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>Intern<span>Hub</span></h2>
+        <p>Find Your Opportunity</p>
+    </header>
+
+    <section class="hero">
+        <h1>Find Your Dream Internship</h1>
+        <p>Explore opportunities, learn new skills and build your career.</p>
+    </section>
+
+    <main class="container">
+
+        <div class="filters">
+            <div style="flex:2">
+                <label for="search"><strong>Search Internship</strong></label>
+                <input
+                    type="search"
+                    id="search"
+                    placeholder="Search by title or company..."
+                >
+            </div>
+
+            <div style="flex:1">
+                <label for="domain"><strong>Select Domain</strong></label>
+                <select id="domain">
+                    <option value="all">All Domains</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Python">Python</option>
+                    <option value="AI & Data Science">AI & Data Science</option>
+                    <option value="UI/UX Design">UI/UX Design</option>
+                    <option value="Cybersecurity">Cybersecurity</option>
+                </select>
+            </div>
+        </div>
+
+        <p class="result-info" id="count" aria-live="polite"></p>
+        <p class="error" id="error" role="alert" hidden></p>
+
+        <section
+            class="internship-list"
+            id="internshipList"
+            aria-label="Available internships"
+        ></section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 InternHub | Internship Opportunities for Students</p>
+    </footer>
+
+    <script>
+        // Internship data
+        const internships = [
+            {
+                title: "Frontend Developer Intern",
+                company: "Tech Solutions",
+                domain: "Web Development",
+                location: "Remote",
+                duration: "3 Months",
+                stipend: "₹8,000/month"
+            },
+            {
+                title: "Python Developer Intern",
+                company: "CodeWorks",
+                domain: "Python",
+                location: "Chennai",
+                duration: "2 Months",
+                stipend: "₹6,000/month"
+            },
+            {
+                title: "AI & Data Science Intern",
+                company: "Data Minds",
+                domain: "AI & Data Science",
+                location: "Remote",
+                duration: "4 Months",
+                stipend: "₹10,000/month"
+            },
+            {
+                title: "UI/UX Design Intern",
+                company: "Creative Studio",
+                domain: "UI/UX Design",
+                location: "Bangalore",
+                duration: "3 Months",
+                stipend: "₹7,000/month"
+            },
+            {
+                title: "Cybersecurity Intern",
+                company: "SecureTech",
+                domain: "Cybersecurity",
+                location: "Remote",
+                duration: "3 Months",
+                stipend: "₹9,000/month"
+            },
+            {
+                title: "Full Stack Developer Intern",
+                company: "Web Innovations",
+                domain: "Web Development",
+                location: "Chennai",
+                duration: "6 Months",
+                stipend: "₹12,000/month"
+            }
+        ];
+
+        const searchInput = document.getElementById("search");
+        const domainSelect = document.getElementById("domain");
+        const internshipList = document.getElementById("internshipList");
+        const count = document.getElementById("count");
+        const error = document.getElementById("error");
+
+        // Display internship cards
+        function displayInternships(data) {
+            internshipList.replaceChildren();
+            error.hidden = true;
+
+            if (data.length === 0) {
+                const message = document.createElement("div");
+                message.className = "empty";
+                message.textContent =
+                    "No internships found. Try another search!";
+                internshipList.appendChild(message);
+                count.textContent = "0 internships found";
+                return;
+            }
+
+            data.forEach(function (internship) {
+                const card = document.createElement("article");
+                card.className = "card";
+
+                const title = document.createElement("h3");
+                title.textContent = internship.title;
+
+                const company = document.createElement("p");
+                company.className = "company";
+                company.textContent = internship.company;
+
+                const tag = document.createElement("span");
+                tag.className = "tag";
+                tag.textContent = internship.domain;
+
+                const details = document.createElement("p");
+                details.className = "details";
+                details.textContent =
+                    "Location: " + internship.location +
+                    "\nDuration: " + internship.duration +
+                    "\nStipend: " + internship.stipend;
+                details.style.whiteSpace = "pre-line";
+
+                const apply = document.createElement("a");
+                apply.className = "apply";
+                apply.href =
+                    "mailto:careers@example.com?subject=Internship%20Application";
+                apply.textContent = "Apply Now";
+                apply.setAttribute("aria-label",
+                    "Apply for " + internship.title);
+
+                card.append(title, company, tag, details, apply);
+                internshipList.appendChild(card);
+            });
+
+            count.textContent = data.length + " internships found";
+        }
+
+        // Search and filter
+        function filterInternships() {
+            try {
+                const searchText = searchInput.value.toLowerCase().trim();
+                const selectedDomain = domainSelect.value;
+
+                const filtered = internships.filter(function (item) {
+                    const matchesSearch =
+                        item.title.toLowerCase().includes(searchText) ||
+                        item.company.toLowerCase().includes(searchText);
+
+                    const matchesDomain =
+                        selectedDomain === "all" ||
+                        item.domain === selectedDomain;
+
+                    return matchesSearch && matchesDomain;
+                });
+
+                displayInternships(filtered);
+            } catch (err) {
+                internshipList.replaceChildren();
+                count.textContent = "Unable to load internships.";
+                error.textContent =
+                    "Something went wrong. Please refresh the page.";
+                error.hidden = false;
+                console.error(err);
+            }
+        }
+
+        searchInput.addEventListener("input", filterInternships);
+        domainSelect.addEventListener("change", filterInternships);
+
+        // Initial display
+        displayInternships(internships);
+    </script>
+
+</body>
+</html>
